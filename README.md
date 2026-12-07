@@ -3,7 +3,7 @@ OpenCV code used for tracking the angle of a pendulum and estimating its dampeni
 
 
 ## Tracking Pendulum Motion
-[track.py](./track.py) uses OpenCV's background subtraction to isolate the pendulum's string as a foreground object. A line with slope $\frac{dy}{dx}$ is then formed using this object and the corresponding pendulum angle is given by $\arctan(\frac{dx}{dy})$.
+[track.py](./track.py) uses OpenCV's background subtraction to isolate the pendulum's string as a foreground object. A line with slope $\frac{dy}{dx}$ is then formed using this object and the corresponding pendulum angle is given by $\arctan{\frac{dx}{dy}}$.
 
 1. Angles are logged with their respective times inside [Logs/](./Logs)
 2. A gif of the pendulum angle as a function of time is also compiled and saved inside [Trajectories/](./Trajectories)
