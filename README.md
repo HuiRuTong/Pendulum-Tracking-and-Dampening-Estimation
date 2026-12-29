@@ -9,7 +9,7 @@ Code used for tracking the angle of a pendulum and estimating its dampening coef
 1. Angles are logged with their respective times inside [Logs/](./Logs)
 2. A gif of the pendulum angle as a function of time is also compiled and saved inside [Trajectories/](./Trajectories)
 
-![Trajectory of pendulum](./Recordings/Ex-1.gif)
+![Trajectory of pendulum](./Trajectories/Ex-1.gif)
 
 
 ## Estimating Dampening Coefficient
