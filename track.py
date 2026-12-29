@@ -39,6 +39,8 @@ bgsub = cv.createBackgroundSubtractorKNN()
 
 """ Matplot Stuff"""
 fig, ax = plt.subplots(1, 1, figsize = (4, 4))
+mngr = plt.get_current_fig_manager()
+mngr.window.wm_geometry("+600+500")
 writer = anim.PillowWriter(fps=fps)     # To save each frame as an animation
                                         # Done this way because idk if opencv plays nice w/ FuncAnim & would rather not find out
 
@@ -66,8 +68,9 @@ while True:
 
     fg = bgsub.apply(frame)
     contours, _ = cv.findContours(fg, cv.RETR_EXTERNAL, cv.CHAIN_APPROX_SIMPLE)
-    [d_x, d_y, x_0, y_0] = cv.fitLine(max(contours, key=cv.contourArea), cv.DIST_L2, 0, 0.01, 0.01).flatten()
-    # parametric form: x_0 + d_xt
+    if contours:
+        [d_x, d_y, x_0, y_0] = cv.fitLine(max(contours, key=cv.contourArea), cv.DIST_L2, 0, 0.01, 0.01).flatten()
+        # parametric form: x_0 + d_xt
     
     t.append(t[-1] + 1 / fps)
     if np.isclose(d_y, 0):
@@ -92,9 +95,11 @@ while True:
     cv.putText(frame, str(np.round(theta[-1]*180/np.pi, 2)), (15, 15),      # This is in degrees solely because
                cv.FONT_HERSHEY_SIMPLEX, 0.5 , (0, 0, 0))                    # I'm not good with radians'
 
-    cv.imshow('Recorded', frame)
-    cv.imshow('Foregrund', fg)
-
+    cv.imshow("Recorded", frame)
+    cv.moveWindow("Recorded", 250, 150)
+    cv.imshow("Foreground", fg)
+    cv.moveWindow("Foreground", 800, 150)
+    
     plt.draw()
     writer.grab_frame()
     plt.pause(0.01)
