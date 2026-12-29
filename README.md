@@ -1,6 +1,8 @@
 # Pendulum-Tracking-and-Dampening-Estimation
 Code used for tracking the angle of a pendulum and estimating its dampening coefficient.
-![Recording of pendulum](./Recordings/Ex-1.gif)
+<p align="center">
+  <img src="./Recordings/Ex-1.gif" alt="Recording of pendulum">
+</p>
 
 
 ## Tracking Pendulum Motion
@@ -9,7 +11,9 @@ Code used for tracking the angle of a pendulum and estimating its dampening coef
 1. Angles are logged with their respective times inside [Logs/](./Logs)
 2. A gif of the pendulum angle as a function of time is also compiled and saved inside [Trajectories/](./Trajectories)
 
-![Trajectory of pendulum](./Trajectories/Ex-1.gif)
+<p align="center">
+  <img src="./Trajectories/Ex-1.gif" alt="Trajectory of pendulum">
+</p>
 
 
 ## Estimating Dampening Coefficient
@@ -18,7 +22,9 @@ Code used for tracking the angle of a pendulum and estimating its dampening coef
 1. Approximate value of the dampening coefficient and offset are printed
 2. A graph of the pendulum angle as a function of time computed using the approximate values above is saved inside [Figs/](./Figs)
 
-![Fitted curve](./Figs/Ex-1.png)
+<p align="center">
+  <img src="./Figs/Ex-1.png" alt="Fitted Solution">
+</p>
 
 ## Examples
 A couple examples of pendulum recordings and their respective outputs are inside the aforementioned folders. [Pruned-Logs](./Pruned-Logs) were created by removing buffer time between start of recording and start of pendulum motion. Only 100-200 of the points in the log file were kept.
